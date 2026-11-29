@@ -347,7 +347,7 @@ def build_code():
                 f"代码版权归原作者所有，按原仓库许可证（{lic}）使用。"
                 "本仓库仅作技术研究留存，未做商业使用；若许可证缺失或不明，"
                 "**请勿再分发**，仅作本地研究引用。", ""]
-        w(os.path.join(LIB, d, "README.md"), "\n".join(body))
+        w(os.path.join(LIB, d, "_ARCHIVE-NOTES.md"), "\n".join(body))
 
 
 if __name__ == "__main__":
