@@ -6,8 +6,25 @@
 
 - GitHub：https://github.com/miaomiao0047/qianliyan-research-library
 - Gitee：https://gitee.com/miaomiao0047/qianliyan-research-library
-- 版本：**V1.1**（2026-11-29）
+- 版本：**V1.2**（2026-11-29）
 - 配套技能：[qianliyan-factor-loader](https://github.com/miaomiao0047/qianliyan-factor-loader)、[qianliyan-decision-pioneer](https://github.com/miaomiao0047/qianliyan-decision-pioneer)
+
+---
+
+## 📌 V1.2 新增：一次「用数据推翻自己」的决策留痕
+
+审计发现 GS / 紫柱的区分度远弱于原文档口径，于是补做三项此前缺失的检验（`_sig_test.py`、`_calib_rules.py`），
+结论直接导致决策先锋 V1.3 把「三共振硬门槛」改成加权计分：
+
+| 结论 | 数据 |
+|---|---|
+| 正向信号无一跨过 |t\|=2 门槛 | 强势≥30 t=+0.51、大牛≥68 t=+1.02、GS=G t=+1.09（最高 +1.25） |
+| 旧与门是纯损失 | 「G 且 紫柱>0」净 +0.17% < 「只看 G」净 +0.19%，却缩掉 74% 样本 |
+| 紫柱「刚翻红」倒亏手续费 | 紫柱>0 净 **−0.03%**；≥30 净 +0.01%；≥68 净 +0.35% → 故分档 15/8/3 |
+| 唯一显著的是负向组合 | `S + 紫柱走弱` 占 15.9%，5 日超额 **−0.68%，t=−2.04** → 新增强制 C 档规则 |
+| 我自己的方案被自己否掉 | 「紫柱抬升」替代「紫柱存在」实测反向（抬升 10~30 档 −0.45%，t=−1.39），记入「已否决」 |
+
+详见 [`_AUDIT-2026-11-29.md`](_AUDIT-2026-11-29.md) 第七节。
 
 ---
 
