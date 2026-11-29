@@ -72,7 +72,7 @@ D:/Python3.11/python.exe _build_docs.py
 3. **中文文件名必须 URL 编码**：路径含中文（如 `03-NiuCap/docs/Cloudflare迁移评估-2026-10更新.md`）时，
    未编码会触发 `'ascii' codec can't encode characters`。脚本内 `enc()` 已统一 `quote(rel, safe='/')`。
 4. **本机 git push 被安全策略拦截**，全程走 REST API；按 blob sha 增量比对，可重复运行（幂等）。
-5. **最终核验（2026-11-30）**：本地 / GitHub / Gitee 三处文件集合一致，共 **276 个**（不含 `__pycache__`），
-   含 6 个全量上游快照 tar.gz（27.02MB）与本次审计新增的 `_AUDIT-2026-11-30.md`、
+5. **最终核验（2026-11-29）**：本地 / GitHub / Gitee 三处文件集合一致，共 **276 个**（不含 `__pycache__`），
+   含 6 个全量上游快照 tar.gz（27.02MB）与本次审计新增的 `_AUDIT-2026-11-29.md`、
    `_audit_mytt.py`、`_calib_purple.py`。原版代码 202/202 逐字节一致，差异 0；
    Gitee 除上述 8 个空文件外一致。
