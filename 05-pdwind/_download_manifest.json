@@ -1,0 +1,20 @@
+{
+ "repo": "fuchen/pdwind",
+ "branch": "master",
+ "license": null,
+ "files": 2,
+ "bytes": 6419,
+ "skipped": {
+  "skip-type": 1
+ },
+ "downloaded": [
+  {
+   "path": "pdwind/__init__.py",
+   "bytes": 6118
+  },
+  {
+   "path": "setup.py",
+   "bytes": 301
+  }
+ ]
+}
