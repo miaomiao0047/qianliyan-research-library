@@ -1,0 +1,96 @@
+{
+ "repo": "iLampard/WindAdapter",
+ "branch": "master",
+ "license": "MIT",
+ "files": 21,
+ "bytes": 60477,
+ "skipped": {
+  "skip-type": 4
+ },
+ "downloaded": [
+  {
+   "path": ".travis.yml",
+   "bytes": 1218
+  },
+  {
+   "path": "LICENSE",
+   "bytes": 1057
+  },
+  {
+   "path": "README.md",
+   "bytes": 7149
+  },
+  {
+   "path": "WindAdapter/__init__.py",
+   "bytes": 567
+  },
+  {
+   "path": "WindAdapter/api.py",
+   "bytes": 5826
+  },
+  {
+   "path": "WindAdapter/custom_logger.py",
+   "bytes": 1478
+  },
+  {
+   "path": "WindAdapter/data_provider.py",
+   "bytes": 3538
+  },
+  {
+   "path": "WindAdapter/enums.py",
+   "bytes": 854
+  },
+  {
+   "path": "WindAdapter/factor_loader.py",
+   "bytes": 10013
+  },
+  {
+   "path": "WindAdapter/helper.py",
+   "bytes": 4406
+  },
+  {
+   "path": "WindAdapter/settings.ini",
+   "bytes": 177
+  },
+  {
+   "path": "WindAdapter/tests/__init__.py",
+   "bytes": 0
+  },
+  {
+   "path": "WindAdapter/tests/test_api.py",
+   "bytes": 6575
+  },
+  {
+   "path": "WindAdapter/tests/test_suite.py",
+   "bytes": 600
+  },
+  {
+   "path": "WindAdapter/tests/test_windpy.py",
+   "bytes": 9058
+  },
+  {
+   "path": "WindAdapter/utils.py",
+   "bytes": 2568
+  },
+  {
+   "path": "example/factor_loader.py",
+   "bytes": 313
+  },
+  {
+   "path": "example/tutorial.md",
+   "bytes": 3890
+  },
+  {
+   "path": "requirements/py2.txt",
+   "bytes": 91
+  },
+  {
+   "path": "requirements/py3.txt",
+   "bytes": 85
+  },
+  {
+   "path": "setup.py",
+   "bytes": 1014
+  }
+ ]
+}
