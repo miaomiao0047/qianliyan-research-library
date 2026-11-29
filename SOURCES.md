@@ -61,11 +61,18 @@ D:/Python3.11/python.exe _build_docs.py
    我们的说明统一改名 `_ARCHIVE-NOTES.md`。**这是本次归档唯一一次内容性事故，已留痕在此。**
 2. **Gitee 拒收 0 字节文件**：contents 接口对空文件返回 `400 {"messages":["content is empty"]}`；
    而 Gitee **没有 blob 接口**（`/repos/{owner}/{repo}/git/blobs` 返回 404），因此无法用 git data API 提交空 blob。
-   结论：7 个空的 `__init__.py` 在 **本地与 GitHub 保持 0 字节（原样）**，**Gitee 侧为 1 字节（补一个换行）**。
+   结论：**8 个**空的 `__init__.py` 在 **本地与 GitHub 保持 0 字节（原样）**，**Gitee 侧为 1 字节（补一个换行）**。
    涉及：`02-stock-picker/{core,feedback,reports,scripts,strategies}/__init__.py`、
-   `03-NiuCap/server/__init__.py`、`04-WindAdapter/WindAdapter/tests/__init__.py`。
+   `03-NiuCap/server/__init__.py`、`04-WindAdapter/WindAdapter/tests/__init__.py`、
+   `04-WindAdapter-fixed/WindAdapter/tests/__init__.py`。
+
+   > ⚠️ **每次同步都会报这 8 个失败，属预期，不是丢文件。** 原因是脚本拿本地的 0 字节内容去覆盖
+   > Gitee 上已有的 1 字节版本，被平台规则拦下；Gitee 侧仍是那 1 字节，语义与空文件等价
+   > （Python 3 命名空间包根本不依赖 `__init__.py` 有内容）。看到这 8 条不用管，其余条目成功即可。
 3. **中文文件名必须 URL 编码**：路径含中文（如 `03-NiuCap/docs/Cloudflare迁移评估-2026-10更新.md`）时，
    未编码会触发 `'ascii' codec can't encode characters`。脚本内 `enc()` 已统一 `quote(rel, safe='/')`。
 4. **本机 git push 被安全策略拦截**，全程走 REST API；按 blob sha 增量比对，可重复运行（幂等）。
-5. **最终核验（2026-11-29 14:55）**：原版代码 202 个文件，**本地与 GitHub 逐字节一致 202/202，差异 0**；
-   Gitee 除上述 7 个空文件外一致。
+5. **最终核验（2026-11-30）**：本地 / GitHub / Gitee 三处文件集合一致，共 **276 个**（不含 `__pycache__`），
+   含 6 个全量上游快照 tar.gz（27.02MB）与本次审计新增的 `_AUDIT-2026-11-30.md`、
+   `_audit_mytt.py`、`_calib_purple.py`。原版代码 202/202 逐字节一致，差异 0；
+   Gitee 除上述 8 个空文件外一致。
