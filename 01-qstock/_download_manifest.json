@@ -1,0 +1,64 @@
+{
+ "repo": "tkfy920/qstock",
+ "branch": "master",
+ "license": "MIT",
+ "files": 13,
+ "bytes": 123264,
+ "skipped": {
+  "skip-dir": 72
+ },
+ "downloaded": [
+  {
+   "path": "LICENSE",
+   "bytes": 1063
+  },
+  {
+   "path": "README.md",
+   "bytes": 35709
+  },
+  {
+   "path": "__init__.py",
+   "bytes": 1006
+  },
+  {
+   "path": "backtest/__init__.py",
+   "bytes": 190
+  },
+  {
+   "path": "backtest/bt_backtest.py",
+   "bytes": 784
+  },
+  {
+   "path": "backtest/turtle.py",
+   "bytes": 14809
+  },
+  {
+   "path": "backtest/vec_backtest.py",
+   "bytes": 13069
+  },
+  {
+   "path": "plot/__init__.py",
+   "bytes": 543
+  },
+  {
+   "path": "plot/chart_plot.py",
+   "bytes": 19752
+  },
+  {
+   "path": "plot/data_plot.py",
+   "bytes": 12359
+  },
+  {
+   "path": "stock/__init__.py",
+   "bytes": 161
+  },
+  {
+   "path": "stock/stock_pool.py",
+   "bytes": 9169
+  },
+  {
+   "path": "stock/ths_em_pool.py",
+   "bytes": 14650
+  }
+ ]
+}
