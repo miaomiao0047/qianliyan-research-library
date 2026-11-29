@@ -44,6 +44,9 @@ def collect():
             "chg5": (a - a.shift(5)).values,          # 紫柱抬升：5 日变化
             "gs": di._gs_frame(df)["signal"].values,
             "ex": ex}))
+    # dropna 口径与 _sig_test.py 严格一致（["ex","active"]）。
+    # 两个脚本曾各自用 ["ex"] 与 ["ex","active"]，导致样本量 2736 vs 2724 并存，
+    # 同一张结论表里 48.6% 与 48.4% 混排却看不出差别来自口径而非数据变化。
     return pd.concat(rows, ignore_index=True).dropna(subset=["ex", "active"])
 
 
@@ -91,20 +94,25 @@ def main():
     row("紫柱≥30 单独", q.active >= 30, q)
 
     print("\n【候选②：用「紫柱抬升」替代「紫柱存在」】")
-    row("紫柱≥30 且 5日抬升", (q.active >= 30) & (q.chg5 > 0), q)
-    row("G 且 紫柱≥30 且 抬升", (q.gs == "G") & (q.active >= 30) & (q.chg5 > 0), q)
-    row("G 且 抬升（不看水平）", (q.gs == "G") & (q.chg5 > 0), q)
-    row("紫柱>0 且 抬升", (q.active > 0) & (q.chg5 > 0), q)
+    # chg5 需要 5 日历史，每只票最初 5 行不可得。这一组的样本基数与上表不同，
+    # 必须单独标注，否则「占比」会拿两套分母混算。
+    q5 = q[q.chg5.notna()].copy()
+    print(f"  （以下比较仅限 chg5 可得的 {len(q5)} 段；全样本 {len(q)} 段，"
+          f"差额 {len(q) - len(q5)} 段是各票前 5 行）")
+    row("紫柱≥30 且 5日抬升", (q5.active >= 30) & (q5.chg5 > 0), q5)
+    row("G 且 紫柱≥30 且 抬升", (q5.gs == "G") & (q5.active >= 30) & (q5.chg5 > 0), q5)
+    row("G 且 抬升（不看水平）", (q5.gs == "G") & (q5.chg5 > 0), q5)
+    row("紫柱>0 且 抬升", (q5.active > 0) & (q5.chg5 > 0), q5)
 
     print("\n【抬升幅度分档（单纯看 chg5，忽略水平）】")
     for lo, hi in [(-1e9, 0), (0, 10), (10, 30), (30, 1e9)]:
-        m = (q.chg5 > lo) & (q.chg5 <= hi)
+        m = (q5.chg5 > lo) & (q5.chg5 <= hi)
         lab = f"chg5 ∈ ({lo:g}, {hi:g}]" if lo > -1e8 else "chg5 ≤ 0"
-        row(lab, m, q)
+        row(lab, m, q5)
 
     print("\n【负向：S 信号（唯一 t 绝对值最大的）】")
     row("GS=S", q.gs == "S", q)
-    row("GS=S 且 紫柱走弱(chg5<0)", (q.gs == "S") & (q.chg5 < 0), q)
+    row("GS=S 且 紫柱走弱(chg5<0)", (q5.gs == "S") & (q5.chg5 < 0), q5)
     row("GS=空", q.gs == "", q)
 
     print("\n【最终采用的计分方案：GS + 紫柱 部分，权重 15/0/−30 与 15/8/3】")
