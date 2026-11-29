@@ -73,27 +73,38 @@
 | 影响我们 | 直接继承。我们复刻紫柱用的正是 RSI(3) − WR(3) |
 | 修法 | 分母为 0 时返回**中性值 50**，使活跃度 = 50 − 50 = 0 |
 
-修复代码（`qianliyan-factor-loader/scripts/mytt_lite.py`）：
+修复代码（`qianliyan-factor-loader/scripts/mytt_lite.py` 第 B 段「加固层」）。
+**2026-11-30 重构后：原版 71 个函数一字不改地放在第 A 段，加固版单独成 `*_safe`，物理隔离**——
+这样「原版保真」与「我们改了什么」随时可验，也不会再出现「改加固顺手改坏原版」的事：
 
 ```python
-def WR(CLOSE, HIGH, LOW, N=10):
-    hh = np.asarray(HHV(HIGH, N), float)
-    rng = hh - np.asarray(LLV(LOW, N), float)
-    with np.errstate(divide="ignore", invalid="ignore"):
-        val = (hh - np.asarray(CLOSE, float)) / rng * 100
-    return pd.Series(np.where(rng == 0, 50.0, val), index=...)
+def WR_safe(CLOSE, HIGH, LOW, N=10, N1=6):     # 返回 (WR, WR1)，与原版返回个数一致
+    def _wr(n):
+        hh = np.asarray(HHV(H, n), float)
+        ll = np.asarray(LLV(L, n), float)
+        rng = hh - ll
+        with np.errstate(divide="ignore", invalid="ignore"):
+            v = (hh - C) / rng * 100
+        return np.where(rng == 0, NEUTRAL_WR, v)   # 只在分母为 0 处替换
+    return _wr(N), _wr(N1)
 ```
+
+> ⚠️ 替换条件只能是「分母 == 0」，**绝不能**写成「结果非有限就替换」。序列开头因历史不足产生的
+> NaN 不是缺陷（前 N−1 根本来就算不出），把它也换成中性值会改变 EMA 的种子，整条序列跟着偏移
+> ——实测 KDJ 会偏 8.4，比原版 bug 更有害。NaN==0 恒为 False，所以 `np.where(den == 0, ...)`
+> 天然只命中真正的除零位。
 
 **为什么取 50 而不是 0**：若 WR 取 0，则活跃度 = 50 − 0 = 50，会被判成「强势线以上」，等于把一字板误报成机构活跃——比丢信号更糟。取 50 后活跃度归 0，语义正确（价格不动 = 无活跃度 = 不出紫柱）。
 
-**验证结果**（2026-11-29）：
+**验证结果**（2026-11-30 复跑，`_audit_mytt.py`）：
 
-| 样本 | 原版 | 修复后 |
+| 样本 | 原版 | 修复后（`*_safe`） |
 |---|---|---|
-| 正常 200 根随机行情 | — | 与修复前**偏差 0.00e+00**（完全不改正常结果） |
-| 完全横盘 60 根 | RSI **60/60 NaN**、WR **60/60 NaN** | 仅头部预热 NaN（RSI 3 个、WR 2 个），稳态活跃度**恒为 0**，无 `inf` |
+| 300 根随机行情：71 个函数逐函数比对 | — | **76/76 项偏差 0.000e+00**（原版函数完全一致） |
+| 正常样本：`*_safe` vs 原版 | — | 最大偏差 ≤4.999e-04（仅 RD 取整级），**NaN 位置完全相同** |
+| 完全横盘 60 根（O=H=L=C） | RSI/WR/KDJ/CCI **60/60 全 NaN** | NaN 只剩头部预热（RSI 1、WR 2、KDJ 8、CCI 13），稳态**恒为中性值**，无 `inf` |
 
-> 说明：头部少量 NaN 是 `REF(CLOSE,1)` 与 SMA 预热的固有结果，正常样本同样存在，不是缺陷。
+> 说明：头部少量 NaN 是 `REF(CLOSE,1)` 与窗口预热的固有结果，正常样本同样存在，不是缺陷。
 
 ---
 
@@ -120,15 +131,43 @@ D1/D2 不修，因为它们所在的文件（示例、测试）在我们链路�
 
 ---
 
-## 四、如果你想自己复核
+## 四、本项目自身引入又修掉的缺陷（非上游问题）
+
+上游没有问题、是我们自己抄错/写错的，单独记在
+**[`../_AUDIT-2026-11-30.md`](../_AUDIT-2026-11-30.md)**，共 7 项（S1~S7），摘要：
+
+| 编号 | 问题 | 性质 |
+|---|---|---|
+| S1 | `mytt_lite.SMA` 用自造 rolling 初值 + 循环递推，与通达信 `ewm(alpha=M/N)` 不符 | 口径错误，活跃度单日最大偏 9.96 |
+| S2 | `mytt_lite.WR` 缺 `N1=6` 参数、只返回单值 | 与上游函数签名不符 |
+| S3 | `mytt_lite.MACD` 未做 `RD` 取整 | 与上游不一致（≤5e-4） |
+| S4 | MyTT 只移植 20/71 个函数 | 遗漏 51 个 |
+| S5 | 腾讯日 K 静默截断（320 根上限），长区间回测被砍 7 个月 | 真 bug，会带偏结论 |
+| S6 | GS 的「G−S 差 +1.34%」是在截断样本上得出的乐观读数 | 数字失真 |
+| S7 | `scoring-rubric.md` 第七节 10 处与上游源码不符（六阶段阈值、RPS 公式、技术评分四子维度等） | 转述错误 |
+
+**教训**：「加固」与「保真」必须物理隔离。旧版把除零保护直接写进 `RSI/WR`，
+同时又把 `SMA` 私自换成自造实现——因为「看起来只是加了个保护」，这个偏差活了很久，
+直到拿全量原版逐函数比对才暴露。
+
+---
+
+## 五、如果你想自己复核
 
 ```bash
 # 1) 确认原版文件未被改动（202/202 逐字节一致）
 D:/Python3.11/python.exe _build_docs.py     # 仅重生成说明，不动原版
 
-# 2) 复验 D4 修复
+# 2) 逐函数保真比对（71 个原版函数 + 4 个加固版，全自动）
+D:/Python3.11/python.exe _audit_mytt.py
+# 预期：原版有、我们缺 0 个；一致 76 | 不一致 0 | 不可比 0
+
+# 3) 复验 D4 修复（横盘 60 根应恒为中性值 0，无 NaN / inf）
 cd C:/Users/50592/.workbuddy/skills/qianliyan-factor-loader/scripts
-D:/Python3.11/python.exe -c "import mytt_lite as M, pandas as pd; \
-f=pd.Series([10.0]*60); print((M.RSI(f,3)-M.WR(f,f,f,3)).tail())"
-# 预期输出全为 0.0，无 NaN / inf
+D:/Python3.11/python.exe -c "import mytt_lite as M, numpy as np; \
+f=np.full(60,10.0); a=M.RSI_safe(f,3)-M.WR_safe(f,f,f,3)[0]; print(a[-5:])"
+# 预期：[0. 0. 0. 0. 0.]
+
+# 4) 复核紫柱阈值与 GS 区分度（需联网）
+D:/Python3.11/python.exe C:/Users/50592/WorkBuddy/2026-11-01-08-22-01/qianliyan-research-library/_calib_purple.py
 ```
