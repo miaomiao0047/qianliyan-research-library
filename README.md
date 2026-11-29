@@ -21,7 +21,7 @@
 | 正向信号无一跨过 |t\|=2 门槛 | 强势≥30 t=+0.51、大牛≥68 t=+1.02、GS=G t=+1.09（最高 +1.25） |
 | 旧与门是纯损失 | 「G 且 紫柱>0」净 +0.17% < 「只看 G」净 +0.19%，却缩掉 74% 样本 |
 | 紫柱「刚翻红」倒亏手续费 | 紫柱>0 净 **−0.03%**；≥30 净 +0.01%；≥68 净 +0.35% → 故分档 15/8/3 |
-| 唯一显著的是负向组合 | `S + 紫柱走弱` 占 15.9%，5 日超额 **−0.68%，t=−2.04** → 新增强制 C 档规则 |
+| 唯一显著的是负向组合 | `S + 紫柱走弱` 占 16.1%，5 日超额 **−0.68%，t=−2.04** → 新增强制 C 档规则 |
 | 我自己的方案被自己否掉 | 「紫柱抬升」替代「紫柱存在」实测反向（抬升 10~30 档 −0.45%，t=−1.39），记入「已否决」 |
 
 详见 [`_AUDIT-2026-11-29.md`](_AUDIT-2026-11-29.md) 第七节。
@@ -43,6 +43,10 @@
   IC、扣交易成本净额。回答了「这点超额是不是噪声」。
 - [`_calib_rules.py`](_calib_rules.py) —— **规则对比**：旧「三共振与门」vs 各种新组合的占比/超额/t/净额，
   是决策先锋 V1.3 把共振降权的直接依据（含被否决的「紫柱抬升」方案）。
+- [`_rebuild_snapshots.py`](_rebuild_snapshots.py) —— **快照包重打**：用 `tarfile` + `PAX_FORMAT` + UTF-8
+  逐成员重写六个 tar.gz，只修中文名编码，内容逐字节照搬；写完自动逐成员核对再替换。
+- [`_verify_byte_identical.py`](_verify_byte_identical.py) —— **原版一致性复核**：A 组比对代码目录 202 个原版文件、
+  B 组比对快照包全部 815 个文件成员，均用 git blob sha 对 GitHub 原仓库，输出 A/B 两组全等结果。
 
 一句话结论：**MyTT 从 20/71 补齐到 71/71（逐函数偏差 0.000e+00）；7 处错误已全部修正；
 其中 3 处是真 bug（SMA 口径错、腾讯日 K 静默截断少 7 个月、评分细则 10 处抄错），
@@ -83,6 +87,36 @@
 > **V1.1 起另有 `_upstream-snapshots/`：6 个仓库的 tar.gz 全量快照**（815 文件 / 解压 34.14MB，
 > 含 commit sha 与 sha256），审计以它为准，不以选择性下载的 202 文件为准。
 > 逐文件清单见各目录 `_download_manifest.json` 与 `_upstream-snapshots/_snapshot_manifest.json`。
+
+### 快照包重打说明（2026-11-29，V1.2）
+
+**六个 tar.gz 已全部重打，只修文件名编码，内容逐字节没动。**
+
+- **病因**：原包是 `git archive --format=tar.gz` 产物。git 把中文名直接写进 ustar 头，
+  pax 扩展头里**只有 `comment=<commit sha>`、没有 `path` 记录**。ustar 的 name 字段没有编码标记，
+  Windows 自带 bsdtar 会按**本地码页（cp936）**解读 → UTF-8 字节被当 GBK，
+  文件名乱码（形如「可移…性分析」中间夹一段被拆开的字节）、路径非法、解压报错、文件数对不上。
+  （实测旧包：03-NiuCap 434 个成员里 57 个非 ASCII 名、**pax.path 记录数 = 0**。）
+- **修法**：用 Python `tarfile` 逐成员重写，`format=PAX_FORMAT` + `encoding='utf-8'`。
+  PAX 会给每个非 ASCII 名写一条 `path=<UTF-8 原始字节>` 扩展记录，读取方遵守 PAX 规范即不受码页影响。
+  原包的全局 `comment`（commit sha）原样保留在新包的全局头里。
+- **没动的东西**：成员集合与顺序、每个成员的属性、**每个成员的内容字节**、顶层目录前缀（`<Repo>-<sha>/`）、
+  manifest 的 `commit` / `files` / `raw_bytes`（只更新了 `sha256` 与 `tar_bytes`）。
+- **怎么证明内容没动**：`_verify_byte_identical.py` 的 B 组把**六个包的全部 815 个文件成员**
+  逐个算 git blob sha 与 GitHub 原仓库比对，**815/815 全等**；A 组的 202 个代码目录原版文件同样 **202/202 全等**。
+- **复跑**：`D:/Python3.11/python.exe _rebuild_snapshots.py`（重打 + 逐成员复核 + 更新 manifest）、
+  `D:/Python3.11/python.exe _verify_byte_identical.py`（全量逐字节复核）。
+
+| 包 | 成员（文件+目录） | 解压文件数 | 与清单 `files` | 解压报错 |
+|---|---|---|---|---|
+| 01-qstock.tar.gz | 97（85+12） | 85 | ✅ 85 | 0 |
+| 02-stock-picker.tar.gz | 298（278+20） | 278 | ✅ 278 | 0 |
+| 03-NiuCap.tar.gz | 434（414+20） | **414** | ✅ 414 | **0** |
+| 04-WindAdapter.tar.gz | 30（25+5） | 25 | ✅ 25 | 0 |
+| 05-pdwind.tar.gz | 5（3+2） | 3 | ✅ 3 | 0 |
+| 13-MyTT.tar.gz | 13（10+3） | 10 | ✅ 10 | 0 |
+
+> 旧包在 Windows 下解 03-NiuCap 会报 38 行错、414 个只出来 377 个；新包 414 个全出、零报错。
 
 **每个代码目录里有两类文件，别混：**
 
@@ -148,6 +182,10 @@
 | **合计** | **202** | **202** | **0** |
 
 复核方式：对每个文件算 git blob sha（`sha1("blob <字节数>\0" + 内容)`），与 `GET /repos/{repo}/git/trees/{branch}?recursive=1` 返回的 `sha` 比对，202/202 全等。
+**这不是口头结论，可自行复跑**：`D:/Python3.11/python.exe _verify_byte_identical.py`，
+它同时会把六个快照包里的**全部 815 个文件成员**逐个比对（815/815 全等），
+输出 A、B 两组结果。`_ARCHIVE-NOTES.md` / `_download_manifest.json` 是本项目自己写的说明，
+上游没有对应路径，脚本默认排除，不计入差异。
 
 **唯一的例外（Gitee 侧）**：Gitee 的 contents API **拒收 0 字节文件**，且它**没有 blob 接口**（`/git/blobs` 返回 404），所以 7 个空的 `__init__.py` 在 Gitee 上只能是 1 字节（补一个换行）：
 
