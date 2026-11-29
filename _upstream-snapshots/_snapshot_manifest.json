@@ -1,0 +1,68 @@
+[
+ {
+  "dir": "01-qstock",
+  "repo": "tkfy920/qstock",
+  "branch": "master",
+  "commit": "d710191e93184c51e14be036127511dac0df2a36",
+  "file": "01-qstock.tar.gz",
+  "tar_bytes": 716961,
+  "raw_bytes": 2163304,
+  "files": 85,
+  "sha256": "c75dbe8a9c55d84b3c950cee43006ace0bb34432397f4afb9cbbeaefe2b8b3d2"
+ },
+ {
+  "dir": "02-stock-picker",
+  "repo": "cbzhang86/stock-picker",
+  "branch": "main",
+  "commit": "1b7a1942ce6de1eedae67375bfb4eb0993fec90f",
+  "file": "02-stock-picker.tar.gz",
+  "tar_bytes": 2416942,
+  "raw_bytes": 4063125,
+  "files": 278,
+  "sha256": "0ac9a709d28e42c6fb048faf778f19c5b8075cc9d362e37bf438c23af18e29f2"
+ },
+ {
+  "dir": "03-NiuCap",
+  "repo": "jangviktor-web/NiuCap",
+  "branch": "master",
+  "commit": "3277110913feae340470b56bdd6b4a53fa842f58",
+  "file": "03-NiuCap.tar.gz",
+  "tar_bytes": 25072295,
+  "raw_bytes": 29305055,
+  "files": 414,
+  "sha256": "2a882a4c2aa3734724ba66edb544bcb44bed2349e2d7052eb41f985895e65358"
+ },
+ {
+  "dir": "04-WindAdapter",
+  "repo": "iLampard/WindAdapter",
+  "branch": "master",
+  "commit": "02d48d08133c27a02d13a256d904e910381d5bcb",
+  "file": "04-WindAdapter.tar.gz",
+  "tar_bytes": 21844,
+  "raw_bytes": 104969,
+  "files": 25,
+  "sha256": "d86265010488e6026d6303e95f87df0c452856219a35038ce0686728e6eb79f6"
+ },
+ {
+  "dir": "05-pdwind",
+  "repo": "fuchen/pdwind",
+  "branch": "master",
+  "commit": "1f256b21e30c99af7646e66b04dc7cb95812f139",
+  "file": "05-pdwind.tar.gz",
+  "tar_bytes": 1656,
+  "raw_bytes": 6483,
+  "files": 3,
+  "sha256": "fda175a52aa2a17b1f3fe4a625065faa3ce52384d3e21132ae3183a4c64e99ce"
+ },
+ {
+  "dir": "13-MyTT",
+  "repo": "mpquant/MyTT",
+  "branch": "main",
+  "commit": "7cd36ae13cae56657284badc8d5a6b7b8ed62a37",
+  "file": "13-MyTT.tar.gz",
+  "tar_bytes": 103097,
+  "raw_bytes": 159822,
+  "files": 10,
+  "sha256": "bf2f291dfcb0ab4282070a12816976d57a05c15019e114e095f4e5a09f0fa88c"
+ }
+]
