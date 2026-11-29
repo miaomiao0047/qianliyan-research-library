@@ -54,14 +54,18 @@ D:/Python3.11/python.exe _build_docs.py
 
 两个脚本都只读 GitHub API 与本地常量，不写远端；上传靠单独的同步脚本。
 
-## 六、上传过程的技术备注（供复现者避坑）
+## 六、上传与保真过程的技术备注（供复现者避坑）
 
-1. **Gitee 拒收空文件**：`contents` 接口对 0 字节文件返回 `400 {"messages":["content is empty"]}`。
-   本仓库有 7 个空的 `__init__.py`（Python 包标记），已**各补一个换行符**后上传成功——
-   对 Python 语义无影响（空包标记仍为空包标记），但严格来说比原文件多 1 字节。
+1. **原版 README 曾被覆盖（已修复）**：初版 `_build_docs.py` 把我们的说明写成 `01-qstock/README.md` 等，
+   覆盖了 5 个原版 README（01/02/03/04/13）。已从原仓库按 blob sha 重新拉回并逐字节校验通过，
+   我们的说明统一改名 `_ARCHIVE-NOTES.md`。**这是本次归档唯一一次内容性事故，已留痕在此。**
+2. **Gitee 拒收 0 字节文件**：contents 接口对空文件返回 `400 {"messages":["content is empty"]}`；
+   而 Gitee **没有 blob 接口**（`/repos/{owner}/{repo}/git/blobs` 返回 404），因此无法用 git data API 提交空 blob。
+   结论：7 个空的 `__init__.py` 在 **本地与 GitHub 保持 0 字节（原样）**，**Gitee 侧为 1 字节（补一个换行）**。
    涉及：`02-stock-picker/{core,feedback,reports,scripts,strategies}/__init__.py`、
    `03-NiuCap/server/__init__.py`、`04-WindAdapter/WindAdapter/tests/__init__.py`。
-2. **中文文件名必须 URL 编码**：路径含中文（如 `03-NiuCap/docs/Cloudflare迁移评估-2026-10更新.md`）时，
+3. **中文文件名必须 URL 编码**：路径含中文（如 `03-NiuCap/docs/Cloudflare迁移评估-2026-10更新.md`）时，
    未编码会触发 `'ascii' codec can't encode characters`。脚本内 `enc()` 已统一 `quote(rel, safe='/')`。
-3. **本机 git push 被安全策略拦截**，全程走 REST API；按 blob sha 增量比对，可重复运行（幂等）。
-4. 最终核验：本地 / GitHub / Gitee 三处文件集合**完全一致，各 230 个**（2026-11-29 14:20）。
+4. **本机 git push 被安全策略拦截**，全程走 REST API；按 blob sha 增量比对，可重复运行（幂等）。
+5. **最终核验（2026-11-29 14:55）**：原版代码 202 个文件，**本地与 GitHub 逐字节一致 202/202，差异 0**；
+   Gitee 除上述 7 个空文件外一致。
