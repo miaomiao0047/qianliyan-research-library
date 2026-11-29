@@ -6,8 +6,23 @@
 
 - GitHub：https://github.com/miaomiao0047/qianliyan-research-library
 - Gitee：https://gitee.com/miaomiao0047/qianliyan-research-library
-- 版本：**V1.0**（2026-11-29）
+- 版本：**V1.1**（2026-11-30）
 - 配套技能：[qianliyan-factor-loader](https://github.com/miaomiao0047/qianliyan-factor-loader)、[qianliyan-decision-pioneer](https://github.com/miaomiao0047/qianliyan-decision-pioneer)
+
+---
+
+## 📋 V1.1 新增：拿全量原版做的一次审计
+
+2026-11-30 用本仓库的**全量上游快照**（`_upstream-snapshots/`，815 文件 / 34MB）把两个技能逐条回源核了一遍：
+
+- **[`_AUDIT-2026-11-30.md`](_AUDIT-2026-11-30.md)** —— 审计报告正文：遗漏 51 个函数、错误 7 项（S1~S7）、
+  优化 4 项的逐项留证与复核数据表。
+- [`_audit_mytt.py`](_audit_mytt.py) —— 逐函数保真比对脚本（原版 71 函数 vs 我们的实现，离线可跑）。
+- [`_calib_purple.py`](_calib_purple.py) —— 紫柱阈值 / GS 区分度复校准脚本（需联网）。
+
+一句话结论：**MyTT 从 20/71 补齐到 71/71（逐函数偏差 0.000e+00）；7 处错误已全部修正；
+其中 3 处是真 bug（SMA 口径错、腾讯日 K 静默截断少 7 个月、评分细则 10 处抄错），
+不是「文风问题」。**
 
 ---
 
@@ -38,9 +53,12 @@
 | [03](03-NiuCap/) | NiuCap | `jangviktor-web/NiuCap`（38★） | MIT | 情绪周期六阶段、连板梯队、龙虎榜后验 |
 | [04](04-WindAdapter/) | WindAdapter | `iLampard/WindAdapter`（35★） | MIT | 因子字典 + 统一入口 + 双格式输出（架构全盘迁移） |
 | [05](05-pdwind/) | pdwind | `fuchen/pdwind` | **无 LICENSE 文件** | wsd/wss 结构 → MultiIndex、异常转 WindError |
-| [13](13-MyTT/) | MyTT | `mpquant/MyTT`（2896★） | **GPL**（README 标注，无 LICENSE 文本） | 麦语言函数子集 → `mytt_lite.py` |
+| [13](13-MyTT/) | MyTT | `mpquant/MyTT`（2896★） | **GPL**（README 标注，无 LICENSE 文本） | 麦语言函数 **全量 71 个** → `mytt_lite.py`（另加 4 个 `*_safe` 加固版） |
 
-> 代码类只下载**源码/文档/配置**，跳过数据、图片、二进制与 `archive/` 归档目录，**不等于原仓库完整快照**。逐文件清单见各目录 `_download_manifest.json`。
+> 代码类只下载**源码/文档/配置**，跳过数据、图片、二进制与 `archive/` 归档目录。
+> **V1.1 起另有 `_upstream-snapshots/`：6 个仓库的 tar.gz 全量快照**（815 文件 / 解压 34.14MB，
+> 含 commit sha 与 sha256），审计以它为准，不以选择性下载的 202 文件为准。
+> 逐文件清单见各目录 `_download_manifest.json` 与 `_upstream-snapshots/_snapshot_manifest.json`。
 
 **每个代码目录里有两类文件，别混：**
 
