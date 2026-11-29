@@ -71,8 +71,14 @@ D:/Python3.11/python.exe _build_docs.py
    > （Python 3 命名空间包根本不依赖 `__init__.py` 有内容）。看到这 8 条不用管，其余条目成功即可。
 3. **中文文件名必须 URL 编码**：路径含中文（如 `03-NiuCap/docs/Cloudflare迁移评估-2026-10更新.md`）时，
    未编码会触发 `'ascii' codec can't encode characters`。脚本内 `enc()` 已统一 `quote(rel, safe='/')`。
+3.5 **tar.gz 里的中文名必须走 pax `path`**（2026-11-29 修复）：`git archive` 把中文名直接写进 ustar 头、
+   pax 扩展头里只有 `comment=<commit sha>`，没有 `path` 记录；ustar name 字段无编码标记，
+   Windows bsdtar 会按本地码页（cp936）解读 → 乱码与解压报错（实测旧包 38 行错、414 个只出 377 个）。
+   重打改用 `tarfile` + `PAX_FORMAT` + `encoding='utf-8'`，每个非 ASCII 名都带 `path=<UTF-8 字节>`。
+   **以后再打包这类含中文路径的快照，不要用 Windows 自带 tar / Compress-Archive**，用 `_rebuild_snapshots.py`。
 4. **本机 git push 被安全策略拦截**，全程走 REST API；按 blob sha 增量比对，可重复运行（幂等）。
-5. **最终核验（2026-11-29）**：本地 / GitHub / Gitee 三处文件集合一致，共 **276 个**（不含 `__pycache__`），
-   含 6 个全量上游快照 tar.gz（27.02MB）与本次审计新增的 `_AUDIT-2026-11-29.md`、
-   `_audit_mytt.py`、`_calib_purple.py`。原版代码 202/202 逐字节一致，差异 0；
+5. **最终核验（2026-11-29）**：本地 / GitHub / Gitee 三处文件集合一致，共 **278 个**（不含 `__pycache__`），
+   含 6 个全量上游快照 tar.gz（**27.00MB**，已按 pax/UTF-8 重打）与本次新增的 `_AUDIT-2026-11-29.md`、
+   `_audit_mytt.py`、`_calib_purple.py`、`_sig_test.py`、`_calib_rules.py`、`_rebuild_snapshots.py`、
+   `_verify_byte_identical.py`。**原版代码 202/202 逐字节一致**；快照包全部 815 个文件成员同样 815/815 一致；
    Gitee 除上述 8 个空文件外一致。
