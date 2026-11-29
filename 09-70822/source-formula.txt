@@ -1,0 +1,17 @@
+# 来源: http://www.70822.com/soft/sort013/sort036/down-164094.html
+# 抓取: 2026-11-29
+# 说明: ①②③ 分属三个页面：③=http://www.70822.com/soft/sort013/sort036/down-164094.html；②=http://www.70822.com/soft/sort013/sort036/down-161724.html；①=http://www.70822.com/soft/downcopy.asp?id=145763
+
+/* ③ GS趋势策略（三指标投票）核心 */
+G1:=G10G+KDG+MACDG=3;         // 三票全中 -> G
+S1:=G10G+KDG+MACDG=2;         // 两票 -> S 档
+S2:=G10G+KDG+MACDG=1;
+S3:=G10G+KDG+MACDG=0;         // 零票 -> 最弱 S
+
+/* ① 机构活跃程度 —— 与「机构123」同源 */
+LC:=REF(CLOSE,1);
+RSI5:=(SMA(MAX(CLOSE-LC,0),3,1))/(SMA(ABS(CLOSE-LC),3,1))*100;
+WR10:=100*(HHV(HIGH,3)-CLOSE)/(HHV(HIGH,3)-LLV(LOW,3));
+活跃度:RSI5-WR10,LINETHICK0,COLORFFFF00;
+STICKLINE(活跃度>0,0,活跃度,6,1),COLORFF00FF;
+STICKLINE(活跃度>68 AND 活跃度<78,0,活跃度,6,0),COLOR00FFFF;
