@@ -1,0 +1,55 @@
+# SOURCES · 逐项出处与许可台账
+
+抓取日期统一为 **2026-11-29**（本机时区 GMT+8）。「可否再分发」按许可证/平台条款判断，不是法律意见，仅供内部使用参考。
+
+## 一、代码类
+
+| 编号 | 项目 | 仓库地址 | 许可证 | 文件数 | 体积 | 可否再分发 |
+|---|---|---|---|---|---|---|
+| 01 | qstock | https://github.com/tkfy920/qstock | MIT | 14 | 123 KB | ✅ 可，保留版权与许可声明 |
+| 02 | stock-picker | https://github.com/cbzhang86/stock-picker | README 称 MIT，但**仓库无 LICENSE 文件** | 81 | 1.5 MB | ⚠️ **暂不建议**，许可文本缺失 |
+| 03 | NiuCap | https://github.com/jangviktor-web/NiuCap | MIT（LICENSE 文件确为 MIT，GitHub 识别 NOASSERTION 系因版权行含中文） | 81 | 1.5 MB | ✅ 可，保留版权与许可声明 |
+| 04 | WindAdapter | https://github.com/iLampard/WindAdapter | MIT | 22 | 102 KB | ✅ 可，保留版权与许可声明 |
+| 05 | pdwind | https://github.com/fuchen/pdwind | **无 LICENSE 文件** | 4 | 14 KB | ⚠️ **暂不建议**，许可文本缺失 |
+| 13 | MyTT | https://github.com/mpquant/MyTT | **GPL**（README badge 标注；仓库无 LICENSE 文本） | 7 | 50 KB | ⚠️ 若再分发须整体遵循 GPL，不能标 MIT |
+
+## 二、网页类
+
+| 编号 | 标题 | URL | 平台 | 保存内容 | 可否再分发 |
+|---|---|---|---|---|---|
+| 06 | 机构123 | https://poi.10jqka.com.cn/store/formula/detail/indexid/75220 | 同花顺指标平台 | README + 公式引用 | ⚠️ 仅研究引用，勿整站转载 |
+| 07 | AI·机构探测器 机构活跃度V1.3 | http://www.gspt.com/gs/4541 | 公式平台网 | README + 公式引用 | ⚠️ 仅研究引用 |
+| 08 | 同花顺机构活跃度AI副图指标 | https://goodguchi.com/gupiaogongshi/64987.html | 好股网 | README + 关键两行 | ⚠️ 仅研究引用 |
+| 09 | 机构活跃程度 | http://www.70822.com/soft/downcopy.asp?id=145763 | 分析家公式网 | 合并入 09/README | ⚠️ 仅研究引用 |
+| 09 | 机构活跃WS | http://www.70822.com/soft/sort013/sort036/down-161724.html | 分析家公式网 | 合并入 09/README | ⚠️ 仅研究引用 |
+| 09 | GS趋势策略 | http://www.70822.com/soft/sort013/sort036/down-164094.html | 分析家公式网 | 合并入 09/README | ⚠️ 仅研究引用 |
+| 10 | 股票指标大全 | https://www.gpzb.top/ | gpzb.top | 仅记录入口 | ⚠️ 仅研究引用 |
+| 10 | （原记录 7gpzb） | **未找到该域名** | — | 无 | ❌ 未能定位 |
+| 11 | 浅析同花顺决策先锋、东方财富主力监控指标设计思路 | https://juejin.cn/post/7587715742051303434 | 稀土掘金 | README + 伪代码引用 | ⚠️ 版权归作者，勿全文转载 |
+| 12 | 同题文章 | https://blog.csdn.net/qq_42842786/article/details/156297617 | CSDN | README + 新增片段 | ⚠️ 版权归作者，勿全文转载 |
+| 12 | 镜像站 | http://www.chinadongda.com/j?qq_42842786/article/details/156297617 | chinadongda.com | 仅记录镜像地址 | ⚠️ 仅记录 |
+
+## 三、官方口径（一手）
+
+| 目录 | 标题 | URL | 保存内容 | 可否再分发 |
+|---|---|---|---|---|
+| 00-official-ths/decision-pioneer | 同花顺 · 决策先锋产品页 | https://mams.10jqka.com.cn/new/server/html/112916.html | 要点摘述 + 链接 | ⚠️ 官方页面，仅摘述引用 |
+| 00-official-ths/jigou-tanceqi | 同花顺 · 机构探测器产品页 | https://mams.10jqka.com.cn/new/server/html/113476.html | 要点摘述 + 链接 | ⚠️ 官方页面，仅摘述引用 |
+| 00-official-ths/poi-variants | 指标平台同源/变体 4 条 | 见该目录 README | 要点摘述 + 链接 | ⚠️ 仅研究引用 |
+
+## 四、本次未收录的检索内容（说明）
+
+- **AMS 资产管理系统 / EDB 经济数据库 / Wind ESG**：2026-11-29 早间的检索为**零命中**（无公开可复用实现），故本仓库无对应目录。
+- **Wind 金融终端本体**：闭源商用，无源码；仅其第三方 Python 封装（WindAdapter、pdwind）被收录于 04、05。
+
+## 五、复现方式
+
+```bash
+# 重新拉取代码类（选择性下载，跳过数据/图片/归档目录）
+D:/Python3.11/python.exe _download_repos.py
+
+# 重新生成网页类资料卡与官方口径摘述
+D:/Python3.11/python.exe _build_docs.py
+```
+
+两个脚本都只读 GitHub API 与本地常量，不写远端；上传靠单独的同步脚本。
