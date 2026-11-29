@@ -1,0 +1,11 @@
+# 来源: https://goodguchi.com/gupiaogongshi/64987.html
+# 抓取: 2026-11-29
+# 说明: 原页公式较长且含大量分支，此处只摘录造成口径错误的关键两行与阈值，其余部分见原文链接。
+
+LC:=REF(CLOSE,1);
+RSI5:=(SMA(MAX(CLOSE-LC,0),2,1))/(SMA(ABS(CLOSE-LC),2,1))*100;
+WR10:=100*(HHV(HIGH,2)-CLOSE)/(HHV(HIGH,2)-LLV(LOW,2));
+活跃度1:=RSI5-WR10/10;      // ← 问题所在：WR 被除以 10
+a:=活跃度1/10;
+...
+生命线 1.56 / 强势线 3
