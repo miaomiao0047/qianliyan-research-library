@@ -1,0 +1,14 @@
+# 来源: https://poi.10jqka.com.cn/store/formula/detail/indexid/75220
+# 抓取: 2026-11-29
+# 说明: 抓取文本中第二行 STICKLINE 的比较符被截断（显示为「活跃度78」），此处按同源版本 indexid/79329、118551 补齐为 `活跃度<78`。
+
+LC:=REF(CLOSE,1);
+RSI5:=(SMA(MAX(CLOSE-LC,0),3,1))/(SMA(ABS(CLOSE-LC),3,1))*100;
+WR10:=100*(HHV(HIGH,3)-CLOSE)/(HHV(HIGH,3)-LLV(LOW,3));
+活跃度:RSI5-WR10,LINETHICK0,COLORFFFF00;
+STICKLINE(活跃度>0,0,活跃度,3,1),COLORFF00FF;
+STICKLINE(活跃度>68 AND 活跃度<78,0,活跃度,2,0),COLOR00FFFF;
+SC:100*(CLOSE-MA(CLOSE,20)),LINETHICK2,colorred;
+MAO:EMA(SC,6),LINETHICK1,colorgreen;
+80,POINTDOT,COLOR00FF00;
+-100,POINTDOT,COLORFFFF00;
