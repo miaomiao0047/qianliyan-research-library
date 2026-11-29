@@ -1,0 +1,333 @@
+{
+ "repo": "cbzhang86/stock-picker",
+ "branch": "main",
+ "license": null,
+ "files": 80,
+ "bytes": 1344507,
+ "skipped": {
+  "skip-type": 1,
+  "skip-dir": 139
+ },
+ "downloaded": [
+  {
+   "path": "README.en.md",
+   "bytes": 29120
+  },
+  {
+   "path": "README.md",
+   "bytes": 27179
+  },
+  {
+   "path": "CHEATSHEET.md",
+   "bytes": 13175
+  },
+  {
+   "path": "SKILL.md",
+   "bytes": 27502
+  },
+  {
+   "path": "config.yml",
+   "bytes": 17798
+  },
+  {
+   "path": "requirements.txt",
+   "bytes": 1611
+  },
+  {
+   "path": "core/__init__.py",
+   "bytes": 0
+  },
+  {
+   "path": "core/backtest_engine.py",
+   "bytes": 103869
+  },
+  {
+   "path": "core/backtest_store.py",
+   "bytes": 20577
+  },
+  {
+   "path": "core/costs.py",
+   "bytes": 3158
+  },
+  {
+   "path": "core/data_engine.py",
+   "bytes": 149322
+  },
+  {
+   "path": "core/data_quality_monitor.py",
+   "bytes": 5168
+  },
+  {
+   "path": "core/drift_monitor.py",
+   "bytes": 18225
+  },
+  {
+   "path": "core/event_provider.py",
+   "bytes": 8699
+  },
+  {
+   "path": "core/expert_ensemble.py",
+   "bytes": 23479
+  },
+  {
+   "path": "core/factor_library.py",
+   "bytes": 36196
+  },
+  {
+   "path": "core/factor_registry.py",
+   "bytes": 5639
+  },
+  {
+   "path": "core/factor_standardizer.py",
+   "bytes": 3666
+  },
+  {
+   "path": "core/fundamental_provider.py",
+   "bytes": 12313
+  },
+  {
+   "path": "core/numeric.py",
+   "bytes": 3682
+  },
+  {
+   "path": "core/oos_validator.py",
+   "bytes": 64654
+  },
+  {
+   "path": "core/portfolio_optimizer.py",
+   "bytes": 9382
+  },
+  {
+   "path": "core/risk_filter.py",
+   "bytes": 9417
+  },
+  {
+   "path": "core/scoring_model.py",
+   "bytes": 52778
+  },
+  {
+   "path": "core/technical_scorer.py",
+   "bytes": 19012
+  },
+  {
+   "path": "core/trading_calendar.py",
+   "bytes": 8532
+  },
+  {
+   "path": "feedback/__init__.py",
+   "bytes": 0
+  },
+  {
+   "path": "feedback/data_collector.py",
+   "bytes": 15543
+  },
+  {
+   "path": "feedback/drift_sample.py",
+   "bytes": 9843
+  },
+  {
+   "path": "feedback/optimizer.py",
+   "bytes": 18929
+  },
+  {
+   "path": "feedback/tracker.py",
+   "bytes": 27089
+  },
+  {
+   "path": "references/candidate-research-log.md",
+   "bytes": 2126
+  },
+  {
+   "path": "reports/__init__.py",
+   "bytes": 0
+  },
+  {
+   "path": "reports/backtest_report.py",
+   "bytes": 17251
+  },
+  {
+   "path": "reports/daily_report.py",
+   "bytes": 2238
+  },
+  {
+   "path": "reports/market_briefing.py",
+   "bytes": 26808
+  },
+  {
+   "path": "reports/oos_health_2026-09-14.md",
+   "bytes": 2575
+  },
+  {
+   "path": "reports/oos_health_2026-09-21.md",
+   "bytes": 3436
+  },
+  {
+   "path": "scripts/__init__.py",
+   "bytes": 0
+  },
+  {
+   "path": "scripts/_backfill_measure.py",
+   "bytes": 1721
+  },
+  {
+   "path": "scripts/_bf_diff.py",
+   "bytes": 3611
+  },
+  {
+   "path": "scripts/analyze_live_vs_oos_ic.py",
+   "bytes": 7526
+  },
+  {
+   "path": "scripts/analyze_trade_decomposition.py",
+   "bytes": 8438
+  },
+  {
+   "path": "scripts/backfill_hot_stocks.py",
+   "bytes": 5302
+  },
+  {
+   "path": "scripts/backfill_pending.py",
+   "bytes": 2748
+  },
+  {
+   "path": "scripts/backfill_valuation_history.py",
+   "bytes": 6011
+  },
+  {
+   "path": "scripts/backup_predictions.py",
+   "bytes": 4464
+  },
+  {
+   "path": "scripts/calibrate_north_threshold.py",
+   "bytes": 3802
+  },
+  {
+   "path": "scripts/calibrate_slippage.py",
+   "bytes": 10539
+  },
+  {
+   "path": "scripts/calibrate_weights.py",
+   "bytes": 57802
+  },
+  {
+   "path": "scripts/capacity_check.py",
+   "bytes": 12414
+  },
+  {
+   "path": "scripts/daily_job.py",
+   "bytes": 19804
+  },
+  {
+   "path": "scripts/eod_stock_picker.py",
+   "bytes": 34126
+  },
+  {
+   "path": "scripts/evaluate_all.py",
+   "bytes": 14851
+  },
+  {
+   "path": "scripts/factor_diag.py",
+   "bytes": 11628
+  },
+  {
+   "path": "scripts/mc_bootstrap.py",
+   "bytes": 13220
+  },
+  {
+   "path": "scripts/merge_size_into_oos_report.py",
+   "bytes": 7122
+  },
+  {
+   "path": "scripts/monthly_review.py",
+   "bytes": 7350
+  },
+  {
+   "path": "scripts/multiple_testing.py",
+   "bytes": 17172
+  },
+  {
+   "path": "scripts/oos_ic_size_factor.py",
+   "bytes": 5864
+  },
+  {
+   "path": "scripts/oos_ic_valuation_factor.py",
+   "bytes": 6635
+  },
+  {
+   "path": "scripts/pick.py",
+   "bytes": 4118
+  },
+  {
+   "path": "scripts/postmortem.py",
+   "bytes": 12624
+  },
+  {
+   "path": "scripts/prefetch_asharehub.py",
+   "bytes": 18488
+  },
+  {
+   "path": "scripts/prefetch_kline_fullmarket.py",
+   "bytes": 10041
+  },
+  {
+   "path": "scripts/prefetch_tdx.py",
+   "bytes": 6088
+  },
+  {
+   "path": "scripts/recalibrate_thresholds.py",
+   "bytes": 13592
+  },
+  {
+   "path": "scripts/run_backtest.py",
+   "bytes": 23033
+  },
+  {
+   "path": "scripts/snapshot_valuation_daily.py",
+   "bytes": 6940
+  },
+  {
+   "path": "scripts/subperiod.py",
+   "bytes": 13314
+  },
+  {
+   "path": "scripts/test_data_pipeline.py",
+   "bytes": 27199
+  },
+  {
+   "path": "scripts/verify.py",
+   "bytes": 20248
+  },
+  {
+   "path": "scripts/verify_runtime_smoke.py",
+   "bytes": 15095
+  },
+  {
+   "path": "strategies/__init__.py",
+   "bytes": 0
+  },
+  {
+   "path": "strategies/base.py",
+   "bytes": 860
+  },
+  {
+   "path": "strategies/long_term.py",
+   "bytes": 9166
+  },
+  {
+   "path": "strategies/short_term.py",
+   "bytes": 84301
+  },
+  {
+   "path": "tests/__init__.py",
+   "bytes": 623
+  },
+  {
+   "path": "tests/test_allocation_cap_20260916.py",
+   "bytes": 6561
+  },
+  {
+   "path": "tests/test_architecture_ssot_20260923.py",
+   "bytes": 10075
+  }
+ ]
+}
