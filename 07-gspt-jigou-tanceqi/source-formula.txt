@@ -1,0 +1,16 @@
+# 来源: http://www.gspt.com/gs/4541
+# 抓取: 2026-11-29
+# 说明: 原页公式含大量换行与注释，此处保留计算主干，STICKLINE 配色分支做了归一化排版，逻辑未改。
+
+下影值:=IF(C=O,C,O);
+上影线:=(H-上影值)/上影值*100;
+涨幅:=(C-REF(C,1))/REF(C,1)*100;
+涨幅7日=(C-REF(C,7))/REF(C,7)*100;
+高开:=(O-REF(C,1))/REF(C,1)*100;
+阳线高度:=(C-O)/O*100;
+机构活跃度:MAX(MAX(MAX(MAX(MAX(MAX(上影线+下影线,涨幅),阳线高度+下影线),
+            阳线高度+上影线),下影线),上影线),高开)*1.2,coloryellow,NODRAW;
+STICKLINE(机构活跃度>=3,0,机构活跃度,9,0),colormagenta;
+生命线:1.56,DOTLINE,colorgreen;
+强势线:3,colorred;
+大牛线:6,DOTLINE,colormagenta;
