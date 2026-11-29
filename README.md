@@ -6,16 +6,16 @@
 
 - GitHub：https://github.com/miaomiao0047/qianliyan-research-library
 - Gitee：https://gitee.com/miaomiao0047/qianliyan-research-library
-- 版本：**V1.1**（2026-11-30）
+- 版本：**V1.1**（2026-11-29）
 - 配套技能：[qianliyan-factor-loader](https://github.com/miaomiao0047/qianliyan-factor-loader)、[qianliyan-decision-pioneer](https://github.com/miaomiao0047/qianliyan-decision-pioneer)
 
 ---
 
 ## 📋 V1.1 新增：拿全量原版做的一次审计
 
-2026-11-30 用本仓库的**全量上游快照**（`_upstream-snapshots/`，815 文件 / 34MB）把两个技能逐条回源核了一遍：
+2026-11-29 用本仓库的**全量上游快照**（`_upstream-snapshots/`，815 文件 / 34MB）把两个技能逐条回源核了一遍：
 
-- **[`_AUDIT-2026-11-30.md`](_AUDIT-2026-11-30.md)** —— 审计报告正文：遗漏 51 个函数、错误 7 项（S1~S7）、
+- **[`_AUDIT-2026-11-29.md`](_AUDIT-2026-11-29.md)** —— 审计报告正文：遗漏 51 个函数、错误 7 项（S1~S7）、
   优化 4 项的逐项留证与复核数据表。
 - [`_audit_mytt.py`](_audit_mytt.py) —— 逐函数保真比对脚本（原版 71 函数 vs 我们的实现，离线可跑）。
 - [`_calib_purple.py`](_calib_purple.py) —— 紫柱阈值 / GS 区分度复校准脚本（需联网）。
