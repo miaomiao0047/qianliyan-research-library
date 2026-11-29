@@ -1,0 +1,37 @@
+{
+ "repo": "mpquant/MyTT",
+ "branch": "main",
+ "license": null,
+ "files": 6,
+ "bytes": 47259,
+ "skipped": {
+  "skip-type": 1,
+  "skip-dir": 3
+ },
+ "downloaded": [
+  {
+   "path": "MyTT.py",
+   "bytes": 15142
+  },
+  {
+   "path": "MyTT_plus.py",
+   "bytes": 6903
+  },
+  {
+   "path": "MyTT_python2.py",
+   "bytes": 9866
+  },
+  {
+   "path": "README.md",
+   "bytes": 13119
+  },
+  {
+   "path": "example1.py",
+   "bytes": 651
+  },
+  {
+   "path": "hb_hq_api.py",
+   "bytes": 1578
+  }
+ ]
+}
