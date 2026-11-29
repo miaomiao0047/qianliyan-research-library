@@ -1,0 +1,333 @@
+{
+ "repo": "jangviktor-web/NiuCap",
+ "branch": "master",
+ "license": "NOASSERTION",
+ "files": 80,
+ "bytes": 1458902,
+ "skipped": {
+  "skip-type": 6,
+  "skip-ext": 198
+ },
+ "downloaded": [
+  {
+   "path": "LICENSE",
+   "bytes": 1298
+  },
+  {
+   "path": "README.md",
+   "bytes": 83722
+  },
+  {
+   "path": "server/jin10_static/README.md",
+   "bytes": 1348
+  },
+  {
+   "path": "CHANGELOG.md",
+   "bytes": 35649
+  },
+  {
+   "path": "DESIGN.md",
+   "bytes": 46981
+  },
+  {
+   "path": "cloudflared.example.yml",
+   "bytes": 3247
+  },
+  {
+   "path": "deploy.sh",
+   "bytes": 8960
+  },
+  {
+   "path": "requirements.txt",
+   "bytes": 677
+  },
+  {
+   "path": "webp_shot.py",
+   "bytes": 833
+  },
+  {
+   "path": "docs/Cloudflare迁移评估-2026-10更新.md",
+   "bytes": 11095
+  },
+  {
+   "path": "docs/Cloudflare迁移评估.md",
+   "bytes": 11518
+  },
+  {
+   "path": "docs/ETF网格与筛选功能方案.md",
+   "bytes": 10926
+  },
+  {
+   "path": "docs/MCP-使用说明.md",
+   "bytes": 5263
+  },
+  {
+   "path": "docs/TradingView-API对比与可移植性分析.md",
+   "bytes": 24367
+  },
+  {
+   "path": "docs/easy-stock-蒸馏与功能对比.md",
+   "bytes": 9884
+  },
+  {
+   "path": "docs/eltdx引入评估.md",
+   "bytes": 19243
+  },
+  {
+   "path": "docs/free-stockdb-蒸馏与功能对比.md",
+   "bytes": 10601
+  },
+  {
+   "path": "docs/indicator蒸馏优化方案.md",
+   "bytes": 11713
+  },
+  {
+   "path": "docs/openstock-蒸馏与功能对比.md",
+   "bytes": 8113
+  },
+  {
+   "path": "docs/release-v1.0.3.md",
+   "bytes": 2764
+  },
+  {
+   "path": "docs/release-v1.1.0.md",
+   "bytes": 11874
+  },
+  {
+   "path": "docs/task100-连板梯队与题材雷达-排查与方案.md",
+   "bytes": 6117
+  },
+  {
+   "path": "docs/task101-前端全方位优化-排查与方案.md",
+   "bytes": 5777
+  },
+  {
+   "path": "docs/task95-情绪周期-排查与方案.md",
+   "bytes": 5864
+  },
+  {
+   "path": "docs/task96-监控中心-排查与方案.md",
+   "bytes": 7588
+  },
+  {
+   "path": "docs/task97-后台管理优化-排查与方案.md",
+   "bytes": 13010
+  },
+  {
+   "path": "docs/task98-体检缓存每日预热-排查与方案.md",
+   "bytes": 6921
+  },
+  {
+   "path": "docs/task99-命令面板与交易时钟-排查与方案.md",
+   "bytes": 5944
+  },
+  {
+   "path": "docs/主力净流入排名榜-方案.md",
+   "bytes": 8103
+  },
+  {
+   "path": "docs/会话交接文档_策略改造.md",
+   "bytes": 23937
+  },
+  {
+   "path": "docs/分钟级实时数据说明.md",
+   "bytes": 11655
+  },
+  {
+   "path": "docs/历史行情落库说明.md",
+   "bytes": 13914
+  },
+  {
+   "path": "docs/外部项目对照与升级方案.md",
+   "bytes": 18253
+  },
+  {
+   "path": "docs/外部项目深度蒸馏报告_qs与gostock.md",
+   "bytes": 19081
+  },
+  {
+   "path": "docs/形态匹配说明.md",
+   "bytes": 9153
+  },
+  {
+   "path": "docs/形态识别研究报告.md",
+   "bytes": 6226
+  },
+  {
+   "path": "docs/技术指标三表口径对照.md",
+   "bytes": 5112
+  },
+  {
+   "path": "docs/策略改造报告.md",
+   "bytes": 14619
+  },
+  {
+   "path": "docs/策略改造难点评估.md",
+   "bytes": 12195
+  },
+  {
+   "path": "docs/网站巡检说明.md",
+   "bytes": 4541
+  },
+  {
+   "path": "docs/股债系统-开发计划.md",
+   "bytes": 25602
+  },
+  {
+   "path": "docs/蒸馏报告_shy3130-tick-stock-panel.md",
+   "bytes": 25016
+  },
+  {
+   "path": "docs/走查回测说明.md",
+   "bytes": 12519
+  },
+  {
+   "path": "docs/部署指南.md",
+   "bytes": 96859
+  },
+  {
+   "path": "scripts/codegraph-post-commit.sh",
+   "bytes": 1154
+  },
+  {
+   "path": "scripts/diag_bars_perf.py",
+   "bytes": 5047
+  },
+  {
+   "path": "scripts/e2e_intraday.py",
+   "bytes": 8494
+  },
+  {
+   "path": "scripts/gap_analyze.py",
+   "bytes": 1669
+  },
+  {
+   "path": "scripts/gen_catalyst_report.py",
+   "bytes": 6839
+  },
+  {
+   "path": "scripts/health_check.py",
+   "bytes": 12963
+  },
+  {
+   "path": "scripts/migrate_sqlite_to_mysql.py",
+   "bytes": 5468
+  },
+  {
+   "path": "scripts/pre-push-hook.sh",
+   "bytes": 2750
+  },
+  {
+   "path": "scripts/probe_history.py",
+   "bytes": 6117
+  },
+  {
+   "path": "scripts/rebuild_bars_qfq.py",
+   "bytes": 14805
+  },
+  {
+   "path": "scripts/shot_ai_features.py",
+   "bytes": 3786
+  },
+  {
+   "path": "scripts/shot_readme.py",
+   "bytes": 1927
+  },
+  {
+   "path": "scripts/shot_sector_news.py",
+   "bytes": 1605
+  },
+  {
+   "path": "scripts/sync_bars.py",
+   "bytes": 28155
+  },
+  {
+   "path": "server/__init__.py",
+   "bytes": 0
+  },
+  {
+   "path": "server/alerts.py",
+   "bytes": 19207
+  },
+  {
+   "path": "server/app.py",
+   "bytes": 230518
+  },
+  {
+   "path": "server/backtest.py",
+   "bytes": 14369
+  },
+  {
+   "path": "server/bullbear.py",
+   "bytes": 26876
+  },
+  {
+   "path": "server/causality.py",
+   "bytes": 14082
+  },
+  {
+   "path": "server/check_causality.py",
+   "bytes": 11635
+  },
+  {
+   "path": "server/chip_distribution.py",
+   "bytes": 7830
+  },
+  {
+   "path": "server/config.py",
+   "bytes": 22492
+  },
+  {
+   "path": "server/crowding.py",
+   "bytes": 6775
+  },
+  {
+   "path": "server/datasource.py",
+   "bytes": 51601
+  },
+  {
+   "path": "server/equity_sim.py",
+   "bytes": 21915
+  },
+  {
+   "path": "server/etf.py",
+   "bytes": 9594
+  },
+  {
+   "path": "server/factor_ai.py",
+   "bytes": 22749
+  },
+  {
+   "path": "server/factor_lab.py",
+   "bytes": 45711
+  },
+  {
+   "path": "server/factor_single.py",
+   "bytes": 11943
+  },
+  {
+   "path": "server/global_signal.py",
+   "bytes": 43378
+  },
+  {
+   "path": "server/grid.py",
+   "bytes": 31066
+  },
+  {
+   "path": "server/history.py",
+   "bytes": 20640
+  },
+  {
+   "path": "server/hithink.py",
+   "bytes": 36922
+  },
+  {
+   "path": "server/holidays.py",
+   "bytes": 4748
+  },
+  {
+   "path": "server/hs300_etf_ratio.py",
+   "bytes": 25990
+  }
+ ]
+}
