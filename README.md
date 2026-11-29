@@ -72,6 +72,14 @@
 | [00-official-ths/jigou-tanceqi](00-official-ths/jigou-tanceqi/) | 同花顺官方机构探测器产品页 | **紫/红/绿柱官方语义**：紫=极强、红=较强、绿=较弱 |
 | [00-official-ths/poi-variants](00-official-ths/poi-variants/) | 指标平台同源/变体 4 条 | 79329、118551 交叉验证；47763（资金分档）与 241894（**有未来函数**）是两个「同名不同物」的坑 |
 
+### 四、原版缺陷与修复记录
+
+| 目录 | 内容 |
+|---|---|
+| [00-patches](00-patches/) | **原版 4 处缺陷的登记与修法**：WindAdapter 3 处 Py2 遗留（`print` 语句、`673660L`、`params.iteritems()`）+ MyTT 的 RSI/WR 除零缺陷。后者在完全横盘的标的上会让整条活跃度变 NaN、紫柱永久失效（实测 60/60 全 NaN），**已在我们生产实现中修复并回归验证** |
+
+> **本仓库不改原版任何一行代码**——202 个原版文件与原仓库逐字节一致。缺陷只登记、不就地改，修复落在 [qianliyan-factor-loader](https://github.com/miaomiao0047/qianliyan-factor-loader)。这样「原版长什么样」和「我们改了什么」两件事都不会丢。
+
 ---
 
 ## 怎么用这个仓库
@@ -124,9 +132,12 @@ Python 语义上无差异（空包标记仍是空包标记），但严格说这 
 
 ```
 qianliyan-research-library/
-├── README.md                # 本文件：总索引 + 5 处纠错
+├── README.md                # 本文件：总索引 + 5 处纠错 + 一致性声明
 ├── SOURCES.md               # 逐项出处 / 许可 / 抓取日期 / 可否再分发
 ├── 00-official-ths/         # 同花顺官方页面口径（3 项）
-├── 01-qstock/ … 13-MyTT/    # 按原表编号的资料目录（每项含 README.md）
+├── 00-patches/              # 原版缺陷登记与修法（4 处）
+├── 01-qstock/ … 13-MyTT/    # 按原表编号的资料目录
+│   ├── README.md 等         # ← 原版原样，逐字节一致
+│   └── _ARCHIVE-NOTES.md    # ← 我们写的归档说明
 └── _download_repos.py / _build_docs.py   # 归档脚本，可复现
 ```
