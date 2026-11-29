@@ -43,7 +43,10 @@ def collect():
         rows.append(pd.DataFrame({
             "name": name, "active": di._active_series(df),
             "gs": di._gs_frame(df)["signal"].values, "ex": ex}))
-    return pd.concat(rows, ignore_index=True).dropna(subset=["ex"])
+    # dropna 口径必须与 _calib_rules.py 完全一致，否则两份文档会报出两个样本量
+    # （曾出现 2736 与 2724 并存，48.6%/48.4% 同表混排，读者无法判断哪份可信）。
+    # 统一为 ["ex", "active"]：收益与指标都必须可得，缺一不可比。
+    return pd.concat(rows, ignore_index=True).dropna(subset=["ex", "active"])
 
 
 def nw_t(x, lag=HOLD - 1):
